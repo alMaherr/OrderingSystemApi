@@ -1,8 +1,8 @@
 namespace OrderingSystemApi.Models;
 public class Order
 {
-     public int ProductId { get; set; }
-    public DateTime PlaceedAt { get; set; }
+     public int OrderId { get; set; }
+    public DateTime PlacedAt { get; set; }
     public string Status { get; set; } = "Pending";
-    public List<OrderItem> items {get; set;} = new();
+    public List<OrderItem> Items {get; set;} = new();
 }
