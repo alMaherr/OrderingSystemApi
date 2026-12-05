@@ -17,6 +17,12 @@ placing an order, viewing an order and updating order's status
 - An order cannot exceed the available stock
 - An order keeps the product's price from the time it was placed
 
+## Data model
+- **Product:** Id, name, price, stock quantity
+- **Order:** Id, placed time, status
+- **OrderItem:** order Id, product Id, quantity, price per item when ordered
+- An order can contain multiple order items. Each order item refers to one product.
+
 ## Out of scope
 - User Accounts
 - Payments
