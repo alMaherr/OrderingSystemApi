@@ -24,6 +24,17 @@ public class ProductsController : ControllerBase
         return Ok(products);
     }
 
+    public async Task<IActionResult> GetById(int id)
+    {
+        var product = await _db.Products.FindAsync(id);
+
+        if (product is null)
+        {
+            return NotFound();
+        }
+        return Ok(product);
+    }
+
     [HttpPost]
     public async Task<IActionResult> Create(CreateProductRequest request)
     {
