@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OrderingSystemApi.Data;
 using OrderingSystemApi.Models;
+using OrderingSystemApi.DTOs;
 
 namespace OrderingSystemApi.Controllers;
 
@@ -21,5 +22,21 @@ public class ProductsController : ControllerBase
     {
         var products = await _db.Products.ToListAsync();
         return Ok(products);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> Create(CreateProductRequest request)
+    {
+        var product = new Product
+        {
+            Name = request.Name,
+            Price = request.Price,
+            StockQuantity = request.StockQuantity
+        };
+
+        _db.Products.Add(product);
+        await _db.SaveChangesAsync();
+
+        return Created($"/products/{product.ProductId}", product);
     }
 }
