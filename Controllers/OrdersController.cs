@@ -108,4 +108,22 @@ public class OrdersController : ControllerBase
         return Created($"/orders/{order.OrderId}", response);
     }
 
+    [HttpPatch("{id:int}/status")]
+    public async Task<IActionResult> UpdateStatus(
+        int id,
+        UpdateOrderStatusRequest request)
+    {
+        var order = await _db.Orders.FindAsync(id);
+
+        if (order is null)
+        {
+            return NotFound();
+        }
+
+        order.Status = request.Status;
+        await _db.SaveChangesAsync();
+
+        return NoContent();
+    }
+
 }
