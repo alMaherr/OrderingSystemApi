@@ -24,6 +24,19 @@ placing an order, viewing an order and updating order's status
 - **OrderItem:** order Id, product Id, quantity, price per item when ordered
 - An order can contain multiple order items. Each order item refers to one product.
 
+## API endpoints
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/products` | List products |
+| GET | `/products/{id}` | Get one product |
+| POST | `/products` | Add a product to the catalog |
+| POST | `/orders` | Place an order |
+| GET | `/orders/{id}` | Get one order |
+| PATCH | `/orders/{id}/status` | Update an order's status |
+
+To place an order, send product IDs and quantities. The API checks stock and records each product's price at order time.
+
 ## Out of scope
 - User Accounts
 - Payments
