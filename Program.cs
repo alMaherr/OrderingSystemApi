@@ -5,6 +5,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
 
+builder.Services.AddControllers();
+
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
     ?? throw new InvalidOperationException("Connection string  'DefaultConnection' was not found");
 
@@ -19,10 +21,6 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
-app.MapGet("/products", async (AppDbContext db) =>
-{
-    var products = await db.Products.ToListAsync();
-    return Results.Ok(products);
-});
+app.MapControllers();
 
 app.Run();
