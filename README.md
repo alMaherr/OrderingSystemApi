@@ -9,6 +9,7 @@ placing an order, viewing an order and updating order's status
 - Place Orders
 - View Orders
 - Update Order's Status
+- Product Creation
 
 ## Rules
 - An order must contain at least one item
