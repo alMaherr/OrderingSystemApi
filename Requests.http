@@ -1,0 +1,96 @@
+@baseUrl = http://localhost:5052
+
+###
+
+GET {{baseUrl}}/products
+
+###
+
+POST  {{baseUrl}}/products
+Content-Type: application/json
+{
+    "name": "Notebook",
+    "Price": 10.00,
+    "tockQuantity": 5
+}
+
+###
+
+GET {{baseUrl}}/products
+
+###
+
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+    "name": "Pencil",
+    "price": 3.99,
+    "stockQuantity": 5
+
+}
+
+###
+
+GET {{baseUrl}}/products
+
+###
+
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "items": [
+    { "productId": 1, "quantity": 2 },
+    { "productId": 2, "quantity": 1 }
+  ]
+}
+
+###
+
+GET {{baseUrl}}/orders/1
+
+###
+
+PATCH {{baseUrl}}/orders/1/status
+Content-Type: application/json
+
+{
+    "status": "Preparing"
+}
+
+###
+
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+    "items": [
+        { "productId": 1, "quantity": 999}
+    ]
+}
+
+###
+
+PATCH  {{baseUrl}}/orders/1/status
+Content-Type: application/json
+
+{
+    "status": "Shipped"
+}
+
+###
+
+GET {{baseUrl}}/orders
+
+###
+
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+    "items": [
+        { "productId": 1, "quantity": 1},
+        { "productId":1, "quantity": 1}
+    ]
+}

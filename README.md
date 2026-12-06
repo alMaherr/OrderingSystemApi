@@ -30,6 +30,7 @@ placing an order, viewing an order and updating order's status
 |---|---|---|
 | GET | `/products` | List products |
 | GET | `/products/{id}` | Get one product |
+| GET | `/orders` | List orders |
 | POST | `/products` | Add a product to the catalog |
 | POST | `/orders` | Place an order |
 | GET | `/orders/{id}` | Get one order |

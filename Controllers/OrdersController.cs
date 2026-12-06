@@ -17,6 +17,28 @@ public class OrdersController : ControllerBase
         _db = db;
     }
 
+    [HttpGet]
+    public async Task<IActionResult> GetAll()
+    {
+        var orders = await _db.Orders
+        .Include(order => order.Items)
+        .ToListAsync();
+
+        var response = orders.Select(order => new OrderResponse
+        {
+            OrderId= order.OrderId,
+            PlacedAt= order.PlacedAt,
+            Status=order.Status,
+            Items= order.Items.Select(item => new OrderItemResponse
+            {
+                ProductId = item.ProductId,
+                Quantity = item.Quantity,
+                UnitPriceAtOrder = item.UnitPriceAtOrder
+            }).ToList()
+        }).ToList();
+
+        return Ok(response);
+    }
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
