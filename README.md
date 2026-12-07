@@ -28,7 +28,7 @@ placing an order, viewing an order and updating order's status
 
 | Method | Route | Purpose |
 |---|---|---|
-| GET | `/` | Welcome message with links to the product and order routes |
+| GET | `/` | Welcome message |
 | GET | `/products` | List products |
 | GET | `/products/{id}` | Get one product |
 | GET | `/orders` | List orders |
