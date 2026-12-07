@@ -94,3 +94,7 @@ Content-Type: application/json
         { "productId":1, "quantity": 1}
     ]
 }
+
+###
+
+GET {{baseUrl}}/
