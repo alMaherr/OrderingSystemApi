@@ -14,6 +14,10 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<Product>()
+        .Property(product => product.IsActive)
+        .HasDefaultValue(true);
+        
         modelBuilder.Entity<OrderItem>(entity =>
         {
             entity.HasKey(item => new {item.OrderId, item.ProductId});
