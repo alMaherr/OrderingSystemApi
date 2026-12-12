@@ -98,3 +98,30 @@ Content-Type: application/json
 ###
 
 GET {{baseUrl}}/
+
+###
+
+DELETE {{baseUrl}}/products/1
+
+###
+
+PATCH {{baseUrl}}/products/1/deactivate
+
+###
+
+GET  {{baseUrl}}/products
+
+###
+
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+    "name": "temporary delete test",
+    "price": 1.00,
+    "stockQuantity": 1
+}
+
+###
+
+DELETE {{baseUrl}}/products/3

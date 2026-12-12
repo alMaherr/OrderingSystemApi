@@ -55,4 +55,44 @@ public class ProductsController : ControllerBase
 
         return Created($"/products/{product.ProductId}", product);
     }
+
+    [HttpPatch("{id:int}/deactivate")]
+    public async Task<IActionResult> Deactivate(int id)
+    {
+        var product = await _db.Products.FindAsync(id);
+
+        if (product is null)
+        {
+            return NotFound();
+        }
+
+        product.IsActive = false;
+        await _db.SaveChangesAsync();
+
+        return NoContent();
+    }
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        var product = await _db.Products.FindAsync(id);
+
+        if (product is null)
+        {
+            return NotFound();
+        }
+
+        var hasOrderHistory = await _db.OrderItems.AnyAsync(item => item.ProductId == id);
+
+        if (hasOrderHistory)
+        {
+            return Conflict("This product has order history. Deactivate it instead.");
+        }
+
+        _db.Products.Remove(product);
+        await _db.SaveChangesAsync();
+
+        return NoContent();
+    }
+
 }
