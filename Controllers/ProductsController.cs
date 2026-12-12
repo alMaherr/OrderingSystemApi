@@ -20,14 +20,18 @@ public class ProductsController : ControllerBase
     [HttpGet]
     public async Task<IActionResult> GetAll()
     {
-        var products = await _db.Products.ToListAsync();
+        var products = await _db.Products
+        .Where(product => product.IsActive)
+        .ToListAsync();
         return Ok(products);
     }
 
     [HttpGet("{id:int}")]
     public async Task<IActionResult> GetById(int id)
     {
-        var product = await _db.Products.FindAsync(id);
+        var product = await _db.Products
+        .FirstOrDefaultAsync(product =>
+        product.ProductId == id && product.IsActive);
 
         if (product is null)
         {

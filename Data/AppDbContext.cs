@@ -30,6 +30,10 @@ public class AppDbContext : DbContext
             .WithMany()
             .HasForeignKey(item => item.ProductId);
             
+            entity.HasOne(item => item.Product)
+            .WithMany()
+            .HasForeignKey(item => item.ProductId)
+            .OnDelete(DeleteBehavior.Restrict);
         });
     }
 }

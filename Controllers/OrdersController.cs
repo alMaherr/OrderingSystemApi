@@ -95,6 +95,11 @@ public class OrdersController : ControllerBase
                 return BadRequest($"Product {requestedItem.ProductId} was not found");
             }
 
+            if (!product.IsActive)
+            {
+                return BadRequest($"Product {product.ProductId} is no longer available.");
+            }
+
             if (product.StockQuantity < requestedItem.Quantity)
             {
                 return BadRequest($"Not enough stock for product {requestedItem.ProductId}");

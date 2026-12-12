@@ -93,7 +93,7 @@ namespace OrderingSystemApi.Migrations
                     b.HasOne("OrderingSystemApi.Models.Product", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Order");
